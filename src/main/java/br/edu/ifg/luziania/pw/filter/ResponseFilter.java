@@ -12,7 +12,7 @@ public class ResponseFilter {
 
   @ServerResponseFilter
   public void responseFilter(ContainerResponseContext responseContext) {
-    String token = responseContext.getHeaderString(HEADER_JWT);
+    String token = responseContext.getHeaderString(HEADER_JWT); //O filtro encontra o token
 
     if (token == null) {
       return;
@@ -21,6 +21,7 @@ public class ResponseFilter {
     // O token não pode ficar visível ao JavaScript
     responseContext.getHeaders().remove(HEADER_JWT);
 
+    //cria o cookie
     NewCookie cookie = new NewCookie.Builder(COOKIE_JWT)
       .value(token)
       .path("/")

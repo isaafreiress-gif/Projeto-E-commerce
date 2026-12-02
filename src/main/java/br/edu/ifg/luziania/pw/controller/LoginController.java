@@ -28,7 +28,7 @@ public class LoginController {
   }
 
   @POST
-  @Path("autenticacao")
+  @Path("autenticacao") // recebe os dados
   @Consumes(MediaType.APPLICATION_JSON)
   public Response autenticar(AutenticacaoDTO dto) {
     return autenticacaoBO.autenticar(dto);

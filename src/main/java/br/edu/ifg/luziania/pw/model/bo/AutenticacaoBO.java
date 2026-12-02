@@ -23,9 +23,9 @@ public class AutenticacaoBO {
 
   @Transactional
   public Response autenticar(AutenticacaoDTO dto) {
-    Usuario usuario = dao.buscarPorEmail(dto.getEmail());
+    Usuario usuario = dao.buscarPorEmail(dto.getEmail()); //O BO busca o usuário no banco
 
-    if (usuario == null || !usuario.getSenha().equals(dto.getSenha())) {
+    if (usuario == null || !usuario.getSenha().equals(dto.getSenha())) { //O BO confere a senha
       String executor = (dto.getEmail() != null && !dto.getEmail().isBlank()) ? dto.getEmail() : "Desconhecido";
       logAuditoriaBO.registrar("FALHA_LOGIN", "Tentativa de login com e-mail: " + executor);
       return Response.status(Response.Status.UNAUTHORIZED).build();
@@ -38,6 +38,7 @@ public class AutenticacaoBO {
 
     // Corpo: perfil (o login.js usa para escolher a tela)
     // Cabeçalho jwt-token: o ResponseFilter transforma em cookie HttpOnly
+    //O token é colocado temporariamente no header
     return Response.ok(perfil).header("jwt-token", token).build();
   }
 
@@ -48,15 +49,16 @@ public class AutenticacaoBO {
     return usuario.getPerfil().trim().toUpperCase();
   }
 
+  //O BO cria o JWT
   private String gerarJWT(Usuario usuario, String perfil) {
     return Jwt
       .issuer("http://localhost/issuer")
       .upn(usuario.getEmail())
-      .groups(perfil)
+      .groups(perfil) //Se o usuário for administrador... se for clente
       .claim("id", usuario.getId())
       .claim("nome", usuario.getNome())
       .claim("data", ZonedDateTime.now().toString())
       .expiresIn(Duration.ofHours(1))
-      .sign();
+      .sign(); //assinado
   }
 }

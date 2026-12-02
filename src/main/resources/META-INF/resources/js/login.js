@@ -9,7 +9,7 @@ function autenticar() {
 
   let autenticacaoDTO = { email: email, senha: senha };
 
-  fetch('/login/autenticacao', {
+  fetch('/login/autenticacao', {  //O JavaScript envia os dados
     method: 'POST',
     headers: {
       'Accept': 'application/json',
